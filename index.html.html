@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Navodaya Institute of Technology Raichur — Placement Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+:root{
+  --bg:#03040f;--bg2:#06081a;--bg3:#080a1e;
+  --surface:rgba(255,255,255,0.04);
+  --surface2:rgba(255,255,255,0.07);
+  --border:rgba(0,245,255,0.15);
+  --border2:rgba(255,255,255,0.08);
+  --cyan:#00f5ff;--purple:#b700ff;--pink:#ff0080;
+  --gold:#ffd700;--green:#00ff88;
+  --text:#e2e8f0;--muted:#7890a8;
+  --radius:16px;
+  --font-h:'Orbitron',monospace;
+  --font-b:'Rajdhani',sans-serif;
+  --font-m:'Share Tech Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--purple));border-radius:3px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-b);cursor:pointer}
+select,input,textarea{font-family:var(--font-b)}
+
+/* ═══════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════ */
+.gradient-text{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hide{display:none!important}
+.container{max-width:1240px;margin:0 auto;padding:0 1.5rem}
+.section-label{display:block;font-family:var(--font-m);font-size:.7rem;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;margin-bottom:.6rem}
+.section-title{font-family:var(--font-h);font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.15}
+.divider{width:56px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:2px;margin:1.25rem 0}
+.reveal{opacity:0;transform:translateY(40px)}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:10px;padding:.65rem 1.4rem;font-family:var(--font-h);font-size:.75rem;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:all .25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,245,255,.35)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-danger{background:rgba(255,0,80,.15);border:1px solid rgba(255,0,80,.3);color:var(--pink)}
+.btn-danger:hover{background:rgba(255,0,80,.25)}
+.btn-success{background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.3);color:var(--green)}
+.btn-sm{padding:.4rem .9rem;font-size:.68rem;border-radius:8px}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:900;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(16px);background:rgba(3,4,15,.8);border-bottom:1px solid var(--border);transition:background .3s}
+.nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo img{height:38px;width:auto;object-fit:contain}
+.nav-logo-text{font-family:var(--font-h);font-size:.78rem;font-weight:900;letter-spacing:1px;line-height:1.2;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;max-width:160px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);font-family:var(--font-h);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;gap:.75rem;align-items:center}
+#userBadge{display:none;align-items:center;gap:.6rem;padding:.4rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:50px;font-size:.78rem}
+#userBadge .role-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--cyan);border-radius:2px;transition:all .3s}
+
+/* ═══════════════════════════════════════════
+   LOGIN / SPLASH SCREEN
+═══════════════════════════════════════════ */
+#loginScreen{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1.5rem}
+#loginScreen canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.login-box{position:relative;z-index:1;width:100%;max-width:480px;background:rgba(6,8,26,.9);border:1px solid var(--border);border-radius:24px;padding:3rem 2.5rem;backdrop-filter:blur(20px)}
+.login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.login-logo{display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.login-logo img{height:70px;width:auto;object-fit:contain}
+.login-logo-text{font-family:var(--font-h);font-size:1rem;font-weight:900;letter-spacing:1px;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;line-height:1.3}
+.login-tagline{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:2.5rem;font-family:var(--font-m)}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem}
+.role-card{padding:1.25rem;border-radius:12px;border:2px solid var(--border2);background:var(--surface);text-align:center;cursor:pointer;transition:all .3s}
+.role-card:hover,.role-card.selected{border-color:var(--cyan);background:rgba(0,245,255,.06);box-shadow:0 0 20px rgba(0,245,255,.1)}
+.role-card .r-icon{font-size:2rem;margin-bottom:.5rem}
+.role-card .r-name{font-family:var(--font-h);font-size:.8rem;letter-spacing:1px}
+.role-card .r-desc{font-size:.72rem;color:var(--muted);margin-top:.25rem}
+.form-group{margin-bottom:1.1rem;position:relative}
+.form-group label{display:block;font-family:var(--font-m);font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:.45rem;transition:color .3s}
+.form-group:focus-within label{color:var(--cyan)}
+.form-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:.8rem 1rem;color:var(--text);font-size:.95rem;outline:none;transition:all .3s}
+.form-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,245,255,.07);background:rgba(0,245,255,.02)}
+.form-input::placeholder{color:rgba(120,144,168,.45)}
+textarea.form-input{resize:vertical;min-height:120px}
+.form-hint{font-size:.72rem;color:var(--muted);margin-top:.35rem;font-family:var(--font-m)}
+.login-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-family:var(--font-h);font-size:.9rem;font-weight:900;letter-spacing:2px;border:none;border-radius:12px;cursor:pointer;transition:all .3s;margin-top:.5rem}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(0,245,255,.35)}
+
+
+/* ═══════════════════════════════════════════
+   MAIN APP (hidden until login)
+═══════════════════════════════════════════ */
+#app{opacity:0;pointer-events:none;transition:opacity .5s}
+#app.visible{opacity:1;pointer-events:all}
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════ */
+#hero{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:820px}
+.hero-tag{display:inline-block;font-family:var(--font-m);font-size:.72rem;color:var(--cyan);border:1px solid var(--border);padding:.35rem 1.1rem;border-radius:50px;margin-bottom:1.5rem;letter-spacing:3px;animation:pulseBorder 2.5s ease-in-out infinite}
+@keyframes pulseBorder{0%,100%{box-shadow:0 0 0 0 rgba(0,245,255,.3)}50%{box-shadow:0 0 0 7px rgba(0,245,255,0)}}
+.hero-h1{font-family:var(--font-h);font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 25%,var(--cyan) 60%,var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0}
+.hero-sub{font-size:1.15rem;color:var(--muted);margin-bottom:2.5rem;font-weight:300;opacity:0}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0}
+.hero-stats{position:absolute;bottom:3rem;left:0;right:0;display:flex;justify-content:center;gap:5rem;z-index:2;opacity:0}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-h);font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:2.5px;margin-top:.2rem}
+.scroll-hint{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:2;text-align:center;animation:bounce2 2s ease-in-out infinite}
+.scroll-hint span{font-family:var(--font-m);font-size:.62rem;color:var(--muted);letter-spacing:3px;display:block;margin-bottom:.4rem}
+.scroll-arrow{width:18px;height:18px;border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(45deg);margin:0 auto}
+@keyframes bounce2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ═══════════════════════════════════════════
+   ADMIN NOTICE BAR
+═══════════════════════════════════════════ */
+.admin-bar{background:linear-gradient(90deg,rgba(183,0,255,.15),rgba(0,245,255,.08));border-bottom:1px solid rgba(183,0,255,.25);padding:.7rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-size:.82rem;color:var(--purple)}
+.admin-bar strong{font-family:var(--font-h);font-size:.75rem;letter-spacing:1px}
+
+/* ═══════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════ */
+section{padding:5.5rem 0}
+.section-even{background:var(--bg2)}
+.section-odd{background:var(--bg)}
+.module-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem}
+
+/* ═══════════════════════════════════════════
+   ADMIN PANEL TOGGLE BUTTON
+═══════════════════════════════════════════ */
+.admin-panel-btn{background:linear-gradient(135deg,rgba(183,0,255,.2),rgba(0,245,255,.1));border:1px solid rgba(183,0,255,.35);color:var(--purple);padding:.5rem 1.2rem;border-radius:10px;font-family:var(--font-h);font-size:.7rem;letter-spacing:1px;cursor:pointer;transition:all .3s;display:none}
+.admin-panel-btn:hover{background:rgba(183,0,255,.3);box-shadow:0 0 20px rgba(183,0,255,.3)}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text p{color:var(--muted);font-size:1rem;margin-bottom:1.1rem}
+.feat-list{display:flex;flex-direction:column;gap:.7rem;margin-top:1.5rem}
+.feat-item{display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:var(--surface);border:1px solid var(--border2);border-radius:10px;transition:all .3s}
+.feat-item:hover{border-color:var(--cyan);transform:translateX(6px)}
+.feat-icon{font-size:1.3rem;flex-shrink:0}
+.feat-text{font-size:.9rem}
+.about-3d{height:440px;position:relative}
+#about-canvas{width:100%;height:100%;border-radius:var(--radius)}
+
+/* ═══════════════════════════════════════════
+   SERVICES CARDS
+═══════════════════════════════════════════ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:2.5rem 2rem;position:relative;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;transform-style:preserve-3d}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,255,.05),transparent 60%);opacity:0;transition:opacity .3s}
+.svc-card:hover{border-color:var(--cyan);box-shadow:0 20px 60px rgba(0,245,255,.12);transform:translateY(-8px)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{font-size:2.4rem;margin-bottom:1.4rem;display:block}
+.svc-card h3{font-family:var(--font-h);font-size:1rem;margin-bottom:.65rem}
+.svc-card p{color:var(--muted);font-size:.88rem;line-height:1.75}
+.svc-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;color:var(--cyan);font-family:var(--font-h);font-size:.72rem;letter-spacing:1px;transition:gap .3s}
+.svc-link:hover{gap:.8rem}
+
+/* ═══════════════════════════════════════════
+   FILTER BAR
+═══════════════════════════════════════════ */
+.filter-bar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.filter-select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.5rem 2rem .5rem 1rem;border-radius:9px;font-family:var(--font-b);font-size:.85rem;cursor:pointer;transition:border-color .3s;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%2300f5ff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.filter-select:focus{border-color:var(--cyan)}
+.search-input{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.5rem 1rem;border-radius:9px;font-family:var(--font-b);font-size:.85rem;outline:none;transition:border-color .3s;min-width:200px}
+.search-input:focus{border-color:var(--cyan)}
+
+/* ═══════════════════════════════════════════
+   INTERNSHIP CARDS
+═══════════════════════════════════════════ */
+.internship-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+.int-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;transition:all .35s;position:relative}
+.int-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.int-card:hover{border-color:rgba(0,245,255,.25);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.int-card:hover::after{transform:scaleX(1)}
+/* card image banner */
+.int-img{position:relative;height:160px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.int-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.int-card:hover .int-img img{transform:scale(1.06)}
+.int-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(3,4,15,.1) 0%,rgba(3,4,15,.75) 100%)}
+.company-logo-badge{position:absolute;bottom:-18px;left:1.5rem;width:52px;height:52px;border-radius:12px;border:2px solid var(--border);overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.5);z-index:1}
+.company-logo-badge img{width:40px;height:40px;object-fit:contain}
+.company-logo-badge .logo-fallback{font-size:1.4rem;font-weight:900;font-family:var(--font-h);color:#000;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.int-body{padding:1.5rem 1.5rem 1.5rem 1.5rem;padding-top:1.75rem}
+.int-company{font-family:var(--font-h);font-size:.85rem;color:var(--muted);letter-spacing:1px;margin-bottom:.25rem;margin-top:.75rem}
+.int-role{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.85rem}
+.meta-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+.mpill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:.18rem .55rem;font-size:.72rem;color:var(--muted);font-family:var(--font-m)}
+.mpill.highlight{background:rgba(0,245,255,.07);border-color:rgba(0,245,255,.15);color:var(--cyan)}
+.int-stipend{font-family:var(--font-h);font-size:1.05rem;color:var(--gold);margin-bottom:.5rem}
+.int-deadline{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.4rem}
+.int-deadline.urgent{color:var(--pink)}
+.int-actions{display:flex;gap:.6rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--border2)}
+/* BADGE */
+.badge{padding:.22rem .7rem;border-radius:50px;font-size:.65rem;font-family:var(--font-m);letter-spacing:1px;flex-shrink:0}
+.badge-green{background:rgba(0,255,136,.1);color:var(--green);border:1px solid rgba(0,255,136,.25)}
+.badge-cyan{background:rgba(0,245,255,.1);color:var(--cyan);border:1px solid rgba(0,245,255,.2)}
+.badge-purple{background:rgba(183,0,255,.1);color:var(--purple);border:1px solid rgba(183,0,255,.25)}
+.badge-gold{background:rgba(255,215,0,.1);color:var(--gold);border:1px solid rgba(255,215,0,.25)}
+.badge-pink{background:rgba(255,0,128,.1);color:var(--pink);border:1px solid rgba(255,0,128,.25)}
+.badge-row{position:absolute;top:.75rem;right:.75rem;display:flex;gap:.4rem;z-index:2}
+
+/* ═══════════════════════════════════════════
+   PLACEMENT ROWS
+═══════════════════════════════════════════ */
+.placement-list{display:flex;flex-direction:column;gap:1rem}
+.prow{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:1.4rem 1.75rem;display:grid;grid-template-columns:56px 1fr auto auto;gap:1.25rem;align-items:center;transition:all .3s;cursor:pointer}
+.prow:hover{border-color:rgba(183,0,255,.35);box-shadow:0 8px 30px rgba(183,0,255,.12);transform:translateX(5px)}
+.co-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(0,245,255,.1),rgba(183,0,255,.1));border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.co-icon img{width:40px;height:40px;object-fit:contain}
+.co-icon .ci-fallback{font-size:1.6rem}
+.pinfo h4{font-family:var(--font-h);font-size:.92rem;margin-bottom:.3rem}
+.pinfo p{font-size:.82rem;color:var(--muted)}
+.pkg-block{text-align:center}
+.pkg-num{font-family:var(--font-h);font-size:1.3rem;color:var(--gold);font-weight:900;line-height:1}
+.pkg-lbl{font-size:.65rem;color:var(--muted);letter-spacing:1px;margin-top:.15rem}
+.p-actions{flex-shrink:0;display:flex;flex-direction:column;gap:.5rem;align-items:flex-end}
+
+/* ═══════════════════════════════════════════
+   WALL OF WISDOM
+═══════════════════════════════════════════ */
+.wisdom-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:start}
+.q-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:2.25rem;position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.q-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem}
+.q-title{font-family:var(--font-h);font-size:1.05rem;flex:1;min-width:0}
+.q-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.q-body{color:var(--muted);font-size:.93rem;line-height:1.85;margin-bottom:1.25rem}
+.code-block{background:rgba(0,0,0,.6);border:1px solid rgba(0,245,255,.1);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--font-m);font-size:.82rem;color:var(--cyan);margin:.9rem 0;overflow-x:auto;white-space:pre;line-height:1.65}
+.io-section{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.75rem 0}
+.io-box{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:.75rem}
+.io-label{font-size:.67rem;color:var(--purple);font-family:var(--font-m);letter-spacing:2px;margin-bottom:.3rem}
+.io-val{font-family:var(--font-m);font-size:.82rem;color:var(--text)}
+.timer-section{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;background:rgba(183,0,255,.06);border:1px solid rgba(183,0,255,.15);border-radius:10px;margin-top:1.4rem}
+.timer-lbl{font-family:var(--font-m);font-size:.78rem;color:var(--muted)}
+#countdown{font-family:var(--font-h);font-size:1.05rem;color:var(--purple);letter-spacing:2px}
+/* submission panel */
+.sub-panel{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:1.75rem;position:sticky;top:88px}
+.sub-panel h3{font-family:var(--font-h);font-size:.9rem;color:var(--cyan);margin-bottom:1.25rem}
+.upload-zone{border:2px dashed var(--border);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:all .3s;position:relative}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--cyan);background:rgba(0,245,255,.04)}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-icon{font-size:2.2rem;margin-bottom:.6rem}
+.upload-text{color:var(--muted);font-size:.86rem}
+.upload-text span{color:var(--cyan);text-decoration:underline}
+.upload-hint{font-size:.69rem;color:var(--muted);margin-top:.4rem;font-family:var(--font-m)}
+.file-preview{display:none;align-items:center;gap:.65rem;margin:.8rem 0;padding:.65rem;background:rgba(0,245,255,.06);border:1px solid rgba(0,245,255,.15);border-radius:8px}
+.file-preview.visible{display:flex}
+.file-preview-name{flex:1;font-family:var(--font-m);font-size:.78rem;color:var(--cyan);word-break:break-all}
+.remove-file{color:var(--pink);cursor:pointer;background:none;border:none;font-size:.8rem;flex-shrink:0}
+.sub-history h4{font-family:var(--font-h);font-size:.72rem;color:var(--muted);letter-spacing:2px;margin:1.4rem 0 .75rem}
+.sub-item{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.78rem}
+.sub-item .fname{color:var(--text);font-family:var(--font-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.sub-item .fdate{color:var(--muted);font-size:.7rem;white-space:nowrap;margin-left:.5rem}
+.q-nav{display:flex;gap:.5rem}
+.q-nav-btn{padding:.4rem .9rem;background:var(--surface);border:1px solid var(--border2);border-radius:7px;color:var(--muted);font-family:var(--font-h);font-size:.68rem;cursor:pointer;transition:all .3s}
+.q-nav-btn.active,.q-nav-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO
+═══════════════════════════════════════════ */
+.port-tabs{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab-btn{padding:.45rem 1.3rem;background:transparent;border:1px solid var(--border2);border-radius:50px;color:var(--muted);font-family:var(--font-h);font-size:.68rem;letter-spacing:1.5px;cursor:pointer;transition:all .3s}
+.tab-btn.active,.tab-btn:hover{background:rgba(0,245,255,.08);border-color:var(--cyan);color:var(--cyan)}
+.port-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.port-card{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;aspect-ratio:4/3;border:1px solid var(--border2);transition:all .4s}
+.port-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 20px 55px rgba(0,0,0,.55)}
+.port-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.8rem;transition:transform .5s}
+.port-card:hover .port-bg{transform:scale(1.12)}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,4,15,.97) 0%,rgba(3,4,15,.35) 60%,transparent 100%);padding:1.25rem;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .3s}
+.port-card:hover .port-overlay{opacity:1}
+.port-overlay h4{font-family:var(--font-h);font-size:.9rem;margin-bottom:.2rem}
+.port-overlay p{font-size:.78rem;color:var(--muted)}
+.port-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.5rem}
+.ptag{font-size:.63rem;padding:.18rem .5rem;background:rgba(0,245,255,.1);border:1px solid rgba(0,245,255,.2);border-radius:4px;color:var(--cyan);font-family:var(--font-m)}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact{position:relative;overflow:hidden}
+#contact-canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.contact-inner{position:relative;z-index:1}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start}
+.contact-info h2{font-family:var(--font-h);font-size:clamp(1.7rem,3.5vw,2.7rem);margin-bottom:1rem}
+.contact-info p{color:var(--muted);font-size:.97rem;margin-bottom:1.75rem}
+.clink-list{display:flex;flex-direction:column;gap:.85rem}
+.clink{display:flex;align-items:center;gap:.9rem;color:var(--muted);font-size:.9rem;transition:color .3s}
+.clink:hover{color:var(--cyan)}
+.clink-icon{width:40px;height:40px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.contact-form{background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:var(--radius);padding:2.25rem;backdrop-filter:blur(16px)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit-btn{width:100%;padding:.95rem;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-family:var(--font-h);font-size:.85rem;font-weight:900;letter-spacing:2px;border:none;border-radius:10px;cursor:pointer;transition:all .3s;margin-top:.25rem}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(0,245,255,.3)}
+
+/* ═══════════════════════════════════════════
+   ADMIN PANEL (slide-in from right)
+═══════════════════════════════════════════ */
+#adminPanel{position:fixed;top:0;right:0;width:min(540px,100vw);height:100vh;background:#07091c;border-left:1px solid var(--border);z-index:1500;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);overflow-y:auto;padding:2rem}
+#adminPanel.open{transform:translateX(0)}
+.admin-panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;padding-bottom:1rem;border-bottom:1px solid var(--border2)}
+.admin-panel-header h2{font-family:var(--font-h);font-size:1rem;color:var(--purple)}
+.admin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.admin-tab{padding:.45rem 1rem;background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted);font-family:var(--font-h);font-size:.67rem;letter-spacing:1px;cursor:pointer;transition:all .3s}
+.admin-tab.active{background:rgba(183,0,255,.15);border-color:var(--purple);color:var(--purple)}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-list{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.25rem}
+.admin-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.9rem 1rem;display:flex;align-items:center;gap:.75rem}
+.admin-item-info{flex:1;min-width:0}
+.admin-item-info strong{font-family:var(--font-h);font-size:.78rem;display:block;margin-bottom:.15rem}
+.admin-item-info span{font-size:.75rem;color:var(--muted)}
+.admin-item-actions{display:flex;gap:.4rem;flex-shrink:0}
+.admin-form-title{font-family:var(--font-h);font-size:.8rem;color:var(--cyan);letter-spacing:1.5px;margin:1.25rem 0 .75rem;display:flex;align-items:center;gap:.5rem}
+.admin-form-title::after{content:'';flex:1;height:1px;background:rgba(0,245,255,.15)}
+/* Login stats */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:12px;padding:1rem;text-align:center}
+.stat-card .sc-num{font-family:var(--font-h);font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card .sc-lbl{font-size:.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:.2rem;font-family:var(--font-m)}
+.login-log-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.78rem}
+.login-log-item .ll-name{color:var(--text);font-weight:600}
+.login-log-item .ll-role{color:var(--cyan);font-family:var(--font-m);font-size:.68rem}
+.login-log-item .ll-time{color:var(--muted);font-size:.7rem}
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(3,4,15,.88);backdrop-filter:blur(8px);z-index:1200;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#080a1e;border:1px solid var(--border);border-radius:20px;padding:2.25rem;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;position:relative;transform:scale(.9) translateY(20px);transition:transform .3s}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-close{position:absolute;top:1.1rem;right:1.1rem;width:30px;height:30px;background:var(--surface);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:.8rem;transition:all .3s;flex-shrink:0}
+.modal-close:hover{border-color:var(--pink);color:var(--pink)}
+.modal-title{font-family:var(--font-h);font-size:1.2rem;margin-bottom:.4rem}
+.modal-sub{color:var(--muted);font-size:.88rem;margin-bottom:1.4rem}
+.modal-section-title{font-family:var(--font-h);font-size:.7rem;color:var(--cyan);letter-spacing:2.5px;text-transform:uppercase;margin:1.4rem 0 .65rem}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1rem}
+.detail-item{padding:.65rem .85rem;background:var(--surface);border-radius:8px}
+.detail-label{font-size:.65rem;color:var(--muted);letter-spacing:1.5px;font-family:var(--font-m)}
+.detail-value{font-size:.9rem;font-weight:600;margin-top:.2rem}
+.modal-desc{color:var(--muted);font-size:.88rem;line-height:1.85}
+/* company image in modal */
+.modal-company-banner{height:130px;border-radius:12px;overflow:hidden;margin-bottom:1.25rem;position:relative}
+.modal-company-banner img{width:100%;height:100%;object-fit:cover}
+.modal-company-banner .ban-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(3,4,15,.85) 0%,rgba(3,4,15,.3) 100%);display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem}
+.modal-co-logo{width:60px;height:60px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid rgba(255,255,255,.2);flex-shrink:0}
+.modal-co-logo img{width:50px;height:50px;object-fit:contain}
+.ban-info h3{font-family:var(--font-h);font-size:1.1rem}
+.ban-info p{color:rgba(255,255,255,.7);font-size:.82rem}
+/* auth */
+.auth-tabs{display:flex;border:1px solid var(--border2);border-radius:10px;overflow:hidden;margin-bottom:1.75rem}
+.auth-tab{flex:1;padding:.7rem;background:transparent;border:none;color:var(--muted);font-family:var(--font-h);font-size:.72rem;letter-spacing:1px;cursor:pointer;transition:all .3s}
+.auth-tab.active{background:linear-gradient(135deg,rgba(0,245,255,.1),rgba(183,0,255,.1));color:var(--cyan)}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--bg);border-top:1px solid var(--border2);padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+.footer-brand p{color:var(--muted);font-size:.88rem;margin-top:.65rem;line-height:1.7}
+.footer-col h4{font-family:var(--font-h);font-size:.7rem;letter-spacing:2px;color:var(--cyan);margin-bottom:.9rem;text-transform:uppercase}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul li a{color:var(--muted);font-size:.88rem;transition:color .3s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.footer-bottom p{color:var(--muted);font-size:.78rem}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+#toast{position:fixed;bottom:2rem;right:2rem;z-index:3000;background:rgba(8,10,30,.97);border-radius:14px;padding:1rem 1.4rem;transform:translateX(200%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-width:310px;backdrop-filter:blur(16px)}
+#toast.show{transform:translateX(0)}
+#toast.toast-success{border:1px solid rgba(0,255,136,.4);box-shadow:0 0 25px rgba(0,255,136,.15)}
+#toast.toast-error{border:1px solid rgba(255,0,128,.4);box-shadow:0 0 25px rgba(255,0,128,.15)}
+#toast.toast-info{border:1px solid var(--border);box-shadow:0 0 25px rgba(0,245,255,.12)}
+.toast-title{font-family:var(--font-h);font-size:.78rem;margin-bottom:.25rem}
+.toast-success .toast-title{color:var(--green)}
+.toast-error .toast-title{color:var(--pink)}
+.toast-info .toast-title{color:var(--cyan)}
+.toast-msg{color:var(--muted);font-size:.82rem}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:1fr 1fr}
+  .wisdom-layout{grid-template-columns:1fr}
+  .sub-panel{position:static}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(6,8,26,.98);border-top:1px solid var(--border);padding:1.25rem 1.5rem;gap:1.1rem}
+  .hamburger{display:flex}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .prow{grid-template-columns:50px 1fr}
+  .pkg-block,.p-actions{grid-column:span 2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:2rem}
+  .detail-grid,.form-row{grid-template-columns:1fr}
+  .io-section{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:4rem 0}
+  .hero-stats{flex-wrap:wrap;gap:1.5rem}
+}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<script>
+/* Critical onclick handlers - defined on window so they work
+   even if the main script block has not yet fully executed */
+var _selectedRole = 'student';
+window.selectRole = function(r) {
+  _selectedRole = r;
+  var s = document.getElementById('roleStudent');
+  var a = document.getElementById('roleAdmin');
+  if (s) { s.className = s.className.replace(/\bselected\b/,'').trim(); if(r==='student') s.className += ' selected'; }
+  if (a) { a.className = a.className.replace(/\bselected\b/,'').trim(); if(r==='admin')   a.className += ' selected'; }
+};
+window.handleLogin = function() {
+  // forward to real handleLogin once main script loads
+  if (typeof _handleLogin === 'function') { _handleLogin(); }
+};
+</script>
+
+
+<!-- ══════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════ -->
+<div id="loginScreen">
+  <canvas id="login-canvas"></canvas>
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="data:image/png;base64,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" alt="NIT Raichur Logo"/>
+      <div class="login-logo-text">NAVODAYA INSTITUTE OF TECHNOLOGY, RAICHUR</div>
+    </div>
+    <div class="login-tagline">Placement Portal — NIT Raichur</div>
+
+    <div class="role-selector">
+      <div class="role-card selected" id="roleStudent" onclick="selectRole('student')">
+        <div class="r-icon">🎓</div>
+        <div class="r-name">Student</div>
+        <div class="r-desc">Browse & apply</div>
+      </div>
+      <div class="role-card" id="roleAdmin" onclick="selectRole('admin')">
+        <div class="r-icon">⚙️</div>
+        <div class="r-name">Administrator</div>
+        <div class="r-desc">Manage portal</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email / Roll Number</label>
+      <input class="form-input" id="loginEmail" type="text" placeholder="Roll No (21CS001) or admin@nitraichur.ac.in" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input class="form-input" id="loginPass" type="password" placeholder="••••••••" />
+    </div>
+    <button class="login-btn" onclick="handleLogin()">ACCESS PORTAL</button>
+
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN APP
+══════════════════════════════════ -->
+<div id="app">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img src="data:image/png;base64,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" alt="NIT Raichur"/>
+      <span class="nav-logo-text">NIT<br/>RAICHUR</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#placements">Placements</a></li>
+      <li><a href="#wisdom">Wall of Wisdom</a></li>
+      <li><a href="#portfolio">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="userBadge">
+        <div class="role-dot" id="roleDot"></div>
+        <span id="userLabel">—</span>
+      </div>
+      <button id="adminPanelBtn" class="admin-panel-btn" onclick="toggleAdminPanel()">⚙ Admin Panel</button>
+      <button class="btn btn-ghost btn-sm" onclick="handleLogout()">Logout</button>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ADMIN BAR -->
+  <div class="admin-bar hide" id="adminBar">
+    <strong>⚙ ADMINISTRATOR MODE</strong>
+    <span>Students logged in: <strong id="abStudentCount" style="color:var(--cyan)">0</strong> &nbsp;|&nbsp; Admin sessions: <strong id="abAdminCount" style="color:var(--purple)">0</strong> &nbsp;|&nbsp; Total logins: <strong id="abTotalCount" style="color:var(--gold)">0</strong></span>
+    <button class="btn btn-sm" style="background:rgba(183,0,255,.25);border:1px solid rgba(183,0,255,.35);color:var(--purple)" onclick="toggleAdminPanel()">Open Panel</button>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-tag">⬡ NIT Raichur — Official Placement Portal</div>
+      <h1 class="hero-h1">Launch Your Career<br/>Into The Future</h1>
+      <p class="hero-sub">Discover top internships &amp; placement drives from <strong>Navodaya Institute of Technology, Raichur.</strong><br/>Your future begins here.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" style="padding:.9rem 2.2rem;border-radius:50px;font-size:.82rem" onclick="scrollToSection('internships')">Explore Opportunities</button>
+        <button class="btn btn-ghost" style="padding:.9rem 2.2rem;border-radius:50px;font-size:.82rem" onclick="scrollToSection('wisdom')">Wall of Wisdom →</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num" data-target="1240">0</div><div class="stat-lbl">Students Placed</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="86">0</div><div class="stat-lbl">Partner Companies</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="42">0</div><div class="stat-lbl">LPA Highest</div></div>
+    </div>
+    <div class="scroll-hint"><span>SCROLL</span><div class="scroll-arrow"></div></div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about" class="section-even">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <span class="section-label">About the Portal</span>
+          <h2 class="section-title">Bridging Talent<br/><span class="gradient-text">With Opportunity</span></h2>
+          <div class="divider"></div>
+          <p>The NIT Raichur Placement Portal is a comprehensive placement management system designed to seamlessly connect students with their dream companies. We streamline every step of your placement journey.</p>
+          <p>From internship applications to final placement drives, Wall of Wisdom challenges to real-time notifications — everything you need, in one futuristic platform.</p>
+          <div class="feat-list">
+            <div class="feat-item"><span class="feat-icon">🎯</span><span class="feat-text">Smart eligibility filtering based on CGPA &amp; semester</span></div>
+            <div class="feat-item"><span class="feat-icon">🏆</span><span class="feat-text">Real-time placement drive notifications</span></div>
+            <div class="feat-item"><span class="feat-icon">🧠</span><span class="feat-text">Periodic coding &amp; aptitude challenges</span></div>
+            <div class="feat-item"><span class="feat-icon">🔒</span><span class="feat-text">Secure authentication &amp; encrypted data</span></div>
+          </div>
+        </div>
+        <div class="about-3d reveal">
+          <canvas id="about-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services" class="section-odd">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem" class="reveal">
+        <span class="section-label">What We Offer</span>
+        <h2 class="section-title">Core <span class="gradient-text">Modules</span></h2>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card reveal"><span class="svc-icon">💼</span><h3>Internship Portal</h3><p>Browse curated internship listings filtered by your CGPA, semester, and eligibility. Apply in one click with direct application links.</p><a class="svc-link" href="#internships">Explore Internships →</a></div>
+        <div class="svc-card reveal"><span class="svc-icon">🚀</span><h3>Placement Drives</h3><p>Track upcoming and past placement drives. View package details, job descriptions, selection processes, and last dates to apply.</p><a class="svc-link" href="#placements">View Placements →</a></div>
+        <div class="svc-card reveal"><span class="svc-icon">🧩</span><h3>Wall of Wisdom</h3><p>Bi-daily technical challenges covering DSA, OS, DBMS, aptitude, and coding. Upload solutions in any format and track your history.</p><a class="svc-link" href="#wisdom">Take a Challenge →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERNSHIPS ── -->
+  <section id="internships" class="section-even">
+    <div class="container">
+      <div class="module-header">
+        <div class="reveal">
+          <span class="section-label">Internship Module</span>
+          <h2 class="section-title">Open <span class="gradient-text">Internships</span></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;align-items:flex-end" class="reveal">
+          <div class="filter-bar">
+            <input class="search-input" id="intSearch" type="text" placeholder="🔍 Search company or role..." oninput="filterInternships()"/>
+          </div>
+          <div class="filter-bar">
+            <select class="filter-select" id="cgpaFilter" onchange="filterInternships()">
+              <option value="">All CGPA</option>
+              <option value="6">CGPA ≥ 6.0</option>
+              <option value="7">CGPA ≥ 7.0</option>
+              <option value="8">CGPA ≥ 8.0</option>
+            </select>
+            <select class="filter-select" id="semFilter" onchange="filterInternships()">
+              <option value="">All Semesters</option>
+              <option value="3">3rd Sem</option>
+              <option value="5">5th Sem</option>
+              <option value="7">7th Sem</option>
+            </select>
+            <select class="filter-select" id="durationFilter" onchange="filterInternships()">
+              <option value="">Any Duration</option>
+              <option value="1">1 Month</option>
+              <option value="2">2 Months</option>
+              <option value="3">3 Months</option>
+              <option value="6">6 Months</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="internship-grid" id="internshipGrid"></div>
+    </div>
+  </section>
+
+  <!-- ── PLACEMENTS ── -->
+  <section id="placements" class="section-odd">
+    <div class="container">
+      <div class="module-header">
+        <div class="reveal">
+          <span class="section-label">Placement Module</span>
+          <h2 class="section-title">Company <span class="gradient-text">Drives</span></h2>
+        </div>
+        <div class="filter-bar reveal">
+          <select class="filter-select" id="pkgFilter" onchange="filterPlacements()">
+            <option value="">All Packages</option>
+            <option value="5">≥ 5 LPA</option>
+            <option value="10">≥ 10 LPA</option>
+            <option value="15">≥ 15 LPA</option>
+          </select>
+          <select class="filter-select" id="roleFilter" onchange="filterPlacements()">
+            <option value="">All Roles</option>
+            <option value="SDE">SDE</option>
+            <option value="Data">Data</option>
+            <option value="Design">Design</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="placement-list" id="placementList"></div>
+    </div>
+  </section>
+
+  <!-- ── WALL OF WISDOM ── -->
+  <section id="wisdom" class="section-even">
+    <div class="container">
+      <div class="module-header reveal">
+        <div>
+          <span class="section-label">Wall of Wisdom</span>
+          <h2 class="section-title">Today's <span class="gradient-text">Challenge</span></h2>
+        </div>
+        <div class="q-nav" id="qNav"></div>
+      </div>
+      <div class="wisdom-layout">
+        <div class="q-card reveal" id="questionCard">
+          <div class="q-header">
+            <h3 class="q-title" id="qTitle">Loading…</h3>
+            <div class="q-badges" id="qBadges"></div>
+          </div>
+          <div class="q-body" id="qBody"></div>
+          <div class="timer-section">
+            <span style="font-size:1.4rem">⏳</span>
+            <div><div class="timer-lbl">Next question in</div><div id="countdown">00:00:00</div></div>
+          </div>
+        </div>
+        <div class="sub-panel reveal">
+          <h3>📤 Submit Your Answer</h3>
+          <div id="studentSubArea">
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,.zip,.java,.py,.cpp,.js,.ts,.c,.cs" onchange="handleFileSelect(this)"/>
+              <div class="upload-icon">📁</div>
+              <div class="upload-text">Drop file here or <span>browse</span></div>
+              <div class="upload-hint">.pdf .doc .docx .txt .zip .java .py .cpp .js and more</div>
+            </div>
+            <div class="file-preview" id="filePreview">
+              <span>📄</span>
+              <span class="file-preview-name" id="fileName">—</span>
+              <button class="remove-file" onclick="removeFile()">✕</button>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.85rem;padding:.85rem" onclick="submitAnswer()">SUBMIT ANSWER</button>
+          </div>
+          <div id="adminSubmissions">
+            <p style="color:var(--muted);font-size:.85rem;font-family:var(--font-m)">📋 As admin, view all submissions in the Admin Panel.</p>
+          </div>
+          <div class="sub-history" id="subHistoryWrap">
+            <h4>SUBMISSION HISTORY</h4>
+            <div id="subHistory"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ── -->
+  <section id="portfolio" class="section-odd">
+    <div class="container">
+      <div class="module-header reveal">
+        <div>
+          <span class="section-label">Student Achievements</span>
+          <h2 class="section-title">Success <span class="gradient-text">Gallery</span></h2>
+        </div>
+      </div>
+      <div class="port-tabs reveal">
+        <button class="tab-btn active" onclick="filterPortfolio('all',this)">All</button>
+        <button class="tab-btn" onclick="filterPortfolio('product',this)">Product</button>
+        <button class="tab-btn" onclick="filterPortfolio('sde',this)">SDE</button>
+        <button class="tab-btn" onclick="filterPortfolio('data',this)">Data Science</button>
+        <button class="tab-btn" onclick="filterPortfolio('design',this)">Design</button>
+      </div>
+      <div class="port-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact" class="section-even">
+    <canvas id="contact-canvas"></canvas>
+    <div class="container contact-inner">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="contact-info"><span style="font-family:var(--font-h);font-size:clamp(1.7rem,3.5vw,2.7rem)">Have Questions?<br/><span class="gradient-text">We're Here.</span></span></h2>
+          <p class="contact-info" style="margin-top:1rem">Reach out for queries about internships, placement drives, or the platform itself.</p>
+          <div class="clink-list">
+            <div class="clink"><div class="clink-icon">📧</div><span>placement@nitraichur.ac.in</span></div>
+            <div class="clink"><div class="clink-icon">📞</div><span>+91 98765 43210</span></div>
+            <div class="clink"><div class="clink-icon">📍</div><span>Placement Cell, Block D, Main Campus</span></div>
+            <div class="clink"><div class="clink-icon">🕐</div><span>Mon–Fri: 9:00 AM – 5:00 PM</span></div>
+          </div>
+        </div>
+        <div class="contact-form reveal">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input class="form-input" id="cFirst" type="text" placeholder="Arjun"/></div>
+            <div class="form-group"><label>Last Name</label><input class="form-input" id="cLast" type="text" placeholder="Sharma"/></div>
+          </div>
+          <div class="form-group"><label>Email</label><input class="form-input" id="cEmail" type="email" placeholder="arjun@college.edu"/></div>
+          <div class="form-group"><label>Subject</label><input class="form-input" id="cSubject" type="text" placeholder="Query about internship application"/></div>
+          <div class="form-group"><label>Message</label><textarea class="form-input" id="cMsg" placeholder="Tell us how we can help…"></textarea></div>
+          <button class="submit-btn" onclick="handleContact()">SEND MESSAGE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="nav-logo" style="margin-bottom:.5rem"><img src="data:image/png;base64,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" alt="NIT Raichur" style="height:44px"/><span class="nav-logo-text" style="-webkit-text-fill-color:transparent">NAVODAYA INSTITUTE<br/>OF TECHNOLOGY</span></div><p>The official placement portal of <strong>Navodaya Institute of Technology, Raichur</strong>. Empowering students to connect with top companies since 2024.</p></div>
+        <div class="footer-col"><h4>Platform</h4><ul><li><a href="#internships">Internships</a></li><li><a href="#placements">Placements</a></li><li><a href="#wisdom">Wall of Wisdom</a></li><li><a href="#portfolio">Gallery</a></li></ul></div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Student Handbook</a></li><li><a href="#">Resume Tips</a></li><li><a href="#">Interview Prep</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 Navodaya Institute of Technology, Raichur. All rights reserved.</p><p>Built with ❤ for future engineers</p></div>
+    </div>
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- ══════════════════════════════════
+     ADMIN PANEL (slide-in)
+══════════════════════════════════ -->
+<div id="adminPanel">
+  <div class="admin-panel-header">
+    <h2>⚙ NIT Raichur — Admin Panel</h2>
+    <button class="btn btn-ghost btn-sm" onclick="toggleAdminPanel()">✕ Close</button>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchAdminTab('internships',this)">Internships</button>
+    <button class="admin-tab" onclick="switchAdminTab('placements',this)">Placements</button>
+    <button class="admin-tab" onclick="switchAdminTab('wisdom',this)">Wall of Wisdom</button>
+    <button class="admin-tab" onclick="switchAdminTab('submissions',this)">Submissions</button>
+    <button class="admin-tab" onclick="switchAdminTab('loginstats',this)">👥 Login Stats</button>
+  </div>
+
+  <!-- ADMIN: Internships -->
+  <div class="admin-section active" id="admin-internships">
+    <div class="admin-form-title">+ Add Internship</div>
+    <div class="form-group"><label>Company Name</label><input class="form-input" id="ai-company" placeholder="e.g. Google"/></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Role</label><input class="form-input" id="ai-role" placeholder="SWE Intern"/></div>
+      <div class="form-group"><label>Stipend</label><input class="form-input" id="ai-stipend" placeholder="₹80,000/mo"/></div>
+    </div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Min CGPA</label><input class="form-input" id="ai-cgpa" type="number" step="0.1" placeholder="7.5"/></div>
+      <div class="form-group"><label>Duration</label><input class="form-input" id="ai-duration" placeholder="3 Months"/></div>
+    </div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Eligible Sems (e.g. 5,7)</label><input class="form-input" id="ai-sems" placeholder="5,7"/></div>
+      <div class="form-group"><label>Start Date</label><input class="form-input" id="ai-start" type="date"/></div>
+    </div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Last Date to Apply</label><input class="form-input" id="ai-deadline" type="date"/></div>
+      <div class="form-group"><label>Backlog Eligible?</label>
+        <select class="form-input filter-select" id="ai-backlog" style="background-position:right 14px center">
+          <option value="false">No</option><option value="true">Yes</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Application Link</label><input class="form-input" id="ai-link" placeholder="https://careers.company.com/apply"/></div>
+    <div class="form-group"><label>Description</label><textarea class="form-input" id="ai-desc" placeholder="Describe the internship role, responsibilities, etc."></textarea></div>
+    <div class="form-group"><label>Company Image URL (optional)</label><input class="form-input" id="ai-img" placeholder="https://images.unsplash.com/..."/></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="adminAddInternship()">➕ Add Internship</button>
+    <div class="admin-form-title" style="margin-top:1.5rem">Existing Internships</div>
+    <div class="admin-list" id="adminIntList"></div>
+  </div>
+
+  <!-- ADMIN: Placements -->
+  <div class="admin-section" id="admin-placements">
+    <div class="admin-form-title">+ Add Placement Drive</div>
+    <div class="form-group"><label>Company Name</label><input class="form-input" id="ap-company" placeholder="e.g. Amazon"/></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Role</label><input class="form-input" id="ap-role" placeholder="SDE I"/></div>
+      <div class="form-group"><label>Package (LPA)</label><input class="form-input" id="ap-pkg" type="number" placeholder="18"/></div>
+    </div>
+    <div class="form-group"><label>Selection Process</label><input class="form-input" id="ap-process" placeholder="OA → DSA Rounds → HR"/></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Last Date</label><input class="form-input" id="ap-deadline" type="date"/></div>
+      <div class="form-group"><label>Category</label>
+        <select class="form-input filter-select" id="ap-cat" style="background-position:right 14px center">
+          <option>SDE</option><option>Data</option><option>Design</option><option>PM</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Description</label><textarea class="form-input" id="ap-desc" placeholder="Job description and requirements…"></textarea></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="adminAddPlacement()">➕ Add Drive</button>
+    <div class="admin-form-title" style="margin-top:1.5rem">Existing Drives</div>
+    <div class="admin-list" id="adminPlacList"></div>
+  </div>
+
+  <!-- ADMIN: Wall of Wisdom -->
+  <div class="admin-section" id="admin-wisdom">
+    <div class="admin-form-title">+ Add Question</div>
+    <div class="form-group"><label>Title</label><input class="form-input" id="aw-title" placeholder="Two Sum – Optimal Approach"/></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Difficulty</label>
+        <select class="form-input filter-select" id="aw-diff" style="background-position:right 14px center">
+          <option>Easy</option><option>Medium</option><option>Hard</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Topic</label><input class="form-input" id="aw-topic" placeholder="Arrays, DBMS, OS…"/></div>
+    </div>
+    <div class="form-group"><label>Question Description</label><textarea class="form-input" id="aw-body" placeholder="Full question description…"></textarea></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="form-group"><label>Example Input</label><input class="form-input" id="aw-input" placeholder="[2,7,11], target=9"/></div>
+      <div class="form-group"><label>Example Output</label><input class="form-input" id="aw-output" placeholder="[0, 1]"/></div>
+    </div>
+    <div class="form-group"><label>Code / Pseudocode (optional)</label><textarea class="form-input" id="aw-code" style="font-family:var(--font-m)" placeholder="Optional starter code…"></textarea></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="adminAddQuestion()">➕ Add Question</button>
+    <div class="admin-form-title" style="margin-top:1.5rem">Existing Questions</div>
+    <div class="admin-list" id="adminQList"></div>
+  </div>
+
+  <!-- ADMIN: Submissions -->
+  <div class="admin-section" id="admin-submissions">
+    <div class="admin-form-title">All Student Submissions</div>
+    <div id="adminSubList"><p style="color:var(--muted);font-size:.83rem;font-family:var(--font-m)">No submissions yet.</p></div>
+  </div>
+
+  <!-- ADMIN: Login Stats -->
+  <div class="admin-section" id="admin-loginstats">
+    <div class="admin-form-title">Login Overview</div>
+    <div class="stats-grid" id="adminLoginStatsGrid">
+      <div class="stat-card"><div class="sc-num" id="sc-students">0</div><div class="sc-lbl">Student Logins</div></div>
+      <div class="stat-card"><div class="sc-num" id="sc-admins">0</div><div class="sc-lbl">Admin Logins</div></div>
+      <div class="stat-card"><div class="sc-num" id="sc-total">0</div><div class="sc-lbl">Total Sessions</div></div>
+      <div class="stat-card"><div class="sc-num" id="sc-submissions">0</div><div class="sc-lbl">Submissions</div></div>
+    </div>
+    <div class="admin-form-title">Login Log</div>
+    <div id="adminLoginLog"><p style="color:var(--muted);font-size:.83rem;font-family:var(--font-m)">No logins recorded yet.</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MODALS
+══════════════════════════════════ -->
+<div class="modal-overlay" id="internshipModal">
+  <div class="modal"><button class="modal-close" onclick="closeModal('internshipModal')">✕</button><div id="intModalContent"></div></div>
+</div>
+<div class="modal-overlay" id="placementModal">
+  <div class="modal"><button class="modal-close" onclick="closeModal('placementModal')">✕</button><div id="placModalContent"></div></div>
+</div>
+<div class="modal-overlay" id="portfolioModal">
+  <div class="modal"><button class="modal-close" onclick="closeModal('portfolioModal')">✕</button><div id="portModalContent"></div></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+
+<script>
+/* ══════════════════════════════════════════
+   APP STATE (in-memory — no localStorage needed)
+══════════════════════════════════════════ */
+const STATE = {
+  currentRole: 'student',
+  currentUser: null,
+  submissions: [],
+  loginLog: [],       // {name, role, time, email}
+  studentLoginCount: 0,
+  adminLoginCount: 0,
+  internships: [
+    {id:1,company:'Google',role:'Software Engineer Intern',cgpa:8.0,sem:[7],duration:'3 Months',start:'2025-06-01',deadline:'2025-04-15',link:'https://careers.google.com',backlog:false,stipend:'₹1,20,000/mo',badge:'green',badgeText:'HOT',desc:'Work with Google\'s core engineering teams on real products. Responsibilities include designing, implementing, and testing scalable systems. You\'ll collaborate with senior engineers and receive mentorship throughout.',img:'https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=700&q=80',logo:'https://logo.clearbit.com/google.com'},
+    {id:2,company:'Microsoft',role:'Product Intern',cgpa:7.5,sem:[5,7],duration:'2 Months',start:'2025-05-15',deadline:'2025-04-10',link:'https://careers.microsoft.com',backlog:false,stipend:'₹80,000/mo',badge:'cyan',badgeText:'OPEN',desc:'Join Microsoft\'s product teams to drive feature development and UX improvements. Gain exposure to agile workflows, product analytics, and cross-functional collaboration.',img:'https://images.unsplash.com/photo-1617042375876-a13e36732a04?w=700&q=80',logo:'https://logo.clearbit.com/microsoft.com'},
+    {id:3,company:'Razorpay',role:'Backend Engineer Intern',cgpa:7.0,sem:[5,7],duration:'6 Months',start:'2025-07-01',deadline:'2025-05-01',link:'https://razorpay.com/careers',backlog:true,stipend:'₹60,000/mo',badge:'cyan',badgeText:'OPEN',desc:'Deep-dive into payments infrastructure. Work on APIs, microservices, and high-availability distributed systems processing millions of transactions daily.',img:'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&q=80',logo:'https://logo.clearbit.com/razorpay.com'},
+    {id:4,company:'Adobe',role:'ML Research Intern',cgpa:8.5,sem:[7],duration:'3 Months',start:'2025-06-15',deadline:'2025-04-20',link:'https://adobe.com/careers',backlog:false,stipend:'₹90,000/mo',badge:'purple',badgeText:'ELITE',desc:'Research and prototype machine learning models for creative applications. Publish internal technical reports and contribute to Adobe\'s AI innovation pipeline.',img:'https://images.unsplash.com/photo-1558655146-364adaf1fcc9?w=700&q=80',logo:'https://logo.clearbit.com/adobe.com'},
+    {id:5,company:'Swiggy',role:'Data Analyst Intern',cgpa:6.5,sem:[3,5],duration:'2 Months',start:'2025-06-01',deadline:'2025-04-30',link:'https://careers.swiggy.com',backlog:true,stipend:'₹40,000/mo',badge:'cyan',badgeText:'OPEN',desc:'Analyze operational data to identify inefficiencies, build dashboards, and present actionable insights to product and operations teams.',img:'https://images.unsplash.com/photo-1526367790999-0150786686a2?w=700&q=80',logo:'https://logo.clearbit.com/swiggy.com'},
+    {id:6,company:'ISRO',role:'Software Trainee',cgpa:7.0,sem:[5,7],duration:'2 Months',start:'2025-05-01',deadline:'2025-03-31',link:'https://isro.gov.in',backlog:false,stipend:'₹25,000/mo',badge:'gold',badgeText:'GOV',desc:'Contribute to space mission software development. Work on embedded systems, telemetry data processing, and ground control software under expert scientists.',img:'https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=700&q=80',logo:'https://logo.clearbit.com/isro.gov.in'},
+    {id:7,company:'Flipkart',role:'SDE Intern',cgpa:7.5,sem:[5,7],duration:'3 Months',start:'2025-06-10',deadline:'2025-04-25',link:'https://careers.flipkart.com',backlog:false,stipend:'₹75,000/mo',badge:'cyan',badgeText:'OPEN',desc:'Work on Flipkart\'s e-commerce platform handling millions of users. Build scalable features for search, catalog, and checkout systems.',img:'https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=700&q=80',logo:'https://logo.clearbit.com/flipkart.com'},
+    {id:8,company:'Zomato',role:'Frontend Intern',cgpa:6.5,sem:[3,5,7],duration:'2 Months',start:'2025-06-01',deadline:'2025-04-20',link:'https://careers.zomato.com',backlog:true,stipend:'₹45,000/mo',badge:'green',badgeText:'NEW',desc:'Build pixel-perfect food discovery interfaces. Work with React, TypeScript, and design systems. Collaborate directly with senior engineers and designers.',img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80',logo:'https://logo.clearbit.com/zomato.com'},
+    {id:9,company:'TCS',role:'Systems Analyst Intern',cgpa:6.0,sem:[5,7],duration:'2 Months',start:'2025-06-15',deadline:'2025-05-10',link:'https://tcs.com/careers',backlog:true,stipend:'₹30,000/mo',badge:'cyan',badgeText:'OPEN',desc:'Join TCS\'s IT consulting division. Work on enterprise software deployments, system integration, and client-side implementations under guidance of senior consultants.',img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80',logo:'https://logo.clearbit.com/tcs.com'},
+    {id:10,company:'Infosys',role:'Technology Analyst Intern',cgpa:6.5,sem:[5,7],duration:'2 Months',start:'2025-07-01',deadline:'2025-05-15',link:'https://infosys.com/careers',backlog:true,stipend:'₹28,000/mo',badge:'cyan',badgeText:'OPEN',desc:'Work in Infosys\'s digital transformation practice. Gain exposure to cloud technologies, DevOps pipelines, and agile project delivery methodologies.',img:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700&q=80',logo:'https://logo.clearbit.com/infosys.com'},
+  ],
+  placements: [
+    {id:1,company:'Amazon',icon:'🛒',role:'SDE I',pkg:18,pkgLabel:'18 LPA',process:'OA → 2 DSA Rounds → System Design → HR',deadline:'2025-04-20',status:'open',category:'SDE',desc:'Full-time SDE role at Amazon India. Online assessment followed by two coding rounds focused on DSA, a system design round, and an HR discussion.',logo:'https://logo.clearbit.com/amazon.com'},
+    {id:2,company:'Infosys',icon:'💻',role:'Systems Engineer',pkg:6.5,pkgLabel:'6.5 LPA',process:'InfyTQ → Aptitude → Technical HR',deadline:'2025-03-30',status:'open',category:'SDE',desc:'Mass hiring drive for Systems Engineer role. Includes InfyTQ certification, aptitude test, and a technical HR interview.',logo:'https://logo.clearbit.com/infosys.com'},
+    {id:3,company:'Deloitte',icon:'🏦',role:'Analyst – UST',pkg:7.5,pkgLabel:'7.5 LPA',process:'Aptitude → Group Discussion → HR',deadline:'2025-05-01',status:'upcoming',category:'Data',desc:'Consulting and analytics role. Strong preference for students with SQL and Python skills.',logo:'https://logo.clearbit.com/deloitte.com'},
+    {id:4,company:'Zomato',icon:'🍕',role:'Product Manager',pkg:20,pkgLabel:'20 LPA',process:'Case Study → 2 PI Rounds → Culture Fit',deadline:'2025-04-25',status:'open',category:'PM',desc:'Product Manager role at Zomato\'s Growth team. Case study evaluation followed by personal interviews assessing product thinking and user empathy.',logo:'https://logo.clearbit.com/zomato.com'},
+    {id:5,company:'Figma',icon:'🎨',role:'UX Designer',pkg:22,pkgLabel:'22 LPA',process:'Portfolio → Design Challenge → 3 Rounds',deadline:'2025-05-10',status:'upcoming',category:'Design',desc:'Design talented individuals for Figma\'s Enterprise product team. Portfolio review, a timed design challenge, and three rounds with design leads.',logo:'https://logo.clearbit.com/figma.com'},
+  ],
+  questions: [
+    {id:1,title:'Two Sum – Optimal Approach',diff:'Easy',diffBadge:'badge-green',topic:'Arrays',topicBadge:'badge-cyan',body:'Given an array <code style="color:var(--cyan);background:rgba(0,245,255,.08);padding:1px 5px;border-radius:4px">nums</code> and integer <code style="color:var(--cyan);background:rgba(0,245,255,.08);padding:1px 5px;border-radius:4px">target</code>, return indices of the two numbers that add up to target. Aim for O(n) time complexity using a hash map.',code:`def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        comp = target - num\n        if comp in seen:\n            return [seen[comp], i]\n        seen[num] = i`,input:'[2, 7, 11, 15], target = 9',output:'[0, 1]'},
+    {id:2,title:'Find the Missing Number',diff:'Medium',diffBadge:'badge-gold',topic:'Bit Manipulation',topicBadge:'badge-purple',body:'Given an array containing <em>n</em> distinct numbers in range [0, n], find the missing number. Solve using XOR in O(1) space. Explain why XOR works here.',code:`int missingNumber(int[] nums) {\n    int xor = nums.length;\n    for (int i = 0; i < nums.length; i++)\n        xor ^= i ^ nums[i];\n    return xor;\n}`,input:'nums = [3, 0, 1]',output:'2'},
+    {id:3,title:'Deadlock: Necessary Conditions',diff:'Hard',diffBadge:'badge-pink',topic:'OS Concepts',topicBadge:'badge-purple',body:'Explain the four Coffman conditions for deadlock. For each, give a real-world analogy and describe prevention. Illustrate with a resource allocation graph.',code:`// Four conditions:\n// 1. Mutual Exclusion\n// 2. Hold and Wait\n// 3. No Preemption\n// 4. Circular Wait\n// Address each with prevention strategy`,input:'Theoretical question',output:'Written explanation required'},
+  ],
+  portfolio: [
+    {title:'FlowAI Dashboard',sub:'Microsoft Internship',emoji:'🤖',tags:['React','TypeScript','AI'],cat:'product',bg:'#0d1b2a',desc:'AI-powered analytics dashboard integrating real-time data streams. Used by 3 internal teams at Microsoft.'},
+    {title:'CargoSync API',sub:'Amazon Internship',emoji:'📦',tags:['Node.js','Redis','Docker'],cat:'sde',bg:'#1a0a2e',desc:'High-throughput logistics API handling 10k requests/sec with Redis caching. Deployed on AWS ECS.'},
+    {title:'NeuralSketch',sub:'Adobe ML Research',emoji:'🎨',tags:['Python','PyTorch','GAN'],cat:'data',bg:'#0d2a1a',desc:'Generative model for sketch-to-color conversions. Adobe Labs project, 94% user satisfaction.'},
+    {title:'PulseHealth App',sub:'Hackathon Winner 2024',emoji:'💊',tags:['Flutter','Firebase','ML'],cat:'product',bg:'#2a1a0d',desc:'Health monitoring app with ML anomaly detection. Won first place at NIT Hackathon 2024.'},
+    {title:'QuantumDB Engine',sub:'Final Year Project',emoji:'⚡',tags:['C++','SIMD','B-Tree'],cat:'sde',bg:'#1a0d2a',desc:'Custom database engine with SIMD-accelerated queries. Outperforms SQLite by 3x on read-heavy workloads.'},
+    {title:'EcoRoute UX',sub:'Zomato Internship',emoji:'🗺️',tags:['Figma','Prototyping'],cat:'design',bg:'#0d2a2a',desc:'Zomato delivery routing UX redesign. Reduced click-to-order time by 22% after A/B testing.'},
+    {title:'ChurnPredictor ML',sub:'Data Intern – Razorpay',emoji:'📊',tags:['Python','XGBoost'],cat:'data',bg:'#2a0d1a',desc:'Customer churn prediction with 89% accuracy. Saving ₹4Cr in annual customer loss at Razorpay.'},
+    {title:'Konva Canvas SDK',sub:'Open Source Contribution',emoji:'🖼️',tags:['JavaScript','WebGL'],cat:'sde',bg:'#1a2a0d',desc:'Performance patches for Konva.js. Merged PRs improving render speed by 35% for complex scenes.'},
+  ]
+};
+
+let currentQIdx = 0;
+let selectedFile = null;
+let toastTimer = null;
+
+/* ── ROLE SELECTION (defined early so onclick works even if later JS fails) ── */
+// selectedRole proxies _selectedRole set by head guard
+var selectedRole = 'student';
+function selectRole(r){
+  _selectedRole = r; selectedRole = r;
+  var s = document.getElementById('roleStudent');
+  var a = document.getElementById('roleAdmin');
+  if(s) s.classList.toggle('selected', r==='student');
+  if(a) a.classList.toggle('selected', r==='admin');
+}
+
+/* ── TOAST (defined early so login errors can show toasts) ── */
+function showToast(title, msg, type){
+  type = type || 'info';
+  var t = document.getElementById('toast');
+  if(!t) return;
+  t.className = 'toast-' + type;
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4000);
+}
+
+/* ── HELPERS (needed by auth) ── */
+function fmtDate(d){ return d ? new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—'; }
+function isUrgent(d){ return d && (new Date(d) - Date.now() < 7*86400000); }
+function scrollToSection(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+function toggleNav(){ document.getElementById('navLinks').classList.toggle('open'); }
+function toggleAdminPanel(){ document.getElementById('adminPanel').classList.toggle('open'); }
+
+/* ══════════════════════════════════════════
+   THREE.JS – LOGIN CANVAS
+══════════════════════════════════════════ */
+(function(){try{
+  const canvas = document.getElementById('login-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, .1, 100);
+  camera.position.z = 5;
+  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+  resize(); window.addEventListener('resize',resize);
+  const count=1200,geo=new THREE.BufferGeometry();
+  const pos=new Float32Array(count*3),col=new Float32Array(count*3);
+  for(let i=0;i<count*3;i+=3){pos[i]=(Math.random()-.5)*24;pos[i+1]=(Math.random()-.5)*24;pos[i+2]=(Math.random()-.5)*18;const t=Math.random();col[i]=t<.5?0:.7;col[i+1]=t<.5?.96:0;col[i+2]=1;}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.045,vertexColors:true,transparent:true,opacity:.7})));
+  // shapes
+  const shapes=[];[[new THREE.TorusKnotGeometry(.5,.15,80,16),0x00f5ff],[new THREE.IcosahedronGeometry(.5),0xb700ff],[new THREE.OctahedronGeometry(.45),0xff0080]].forEach(([g,c],i)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,wireframe:true,transparent:true,opacity:.3}));m.position.set((i-1)*4,(Math.random()-.5)*2,-2);scene.add(m);shapes.push(m);});
+  scene.add(new THREE.AmbientLight(0x111122,2));const dl=new THREE.DirectionalLight(0x00f5ff,3);dl.position.set(5,5,5);scene.add(dl);const pl=new THREE.PointLight(0xb700ff,5,20);pl.position.set(-5,-3,2);scene.add(pl);
+  (function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;scene.children[0].rotation.y=t*.02;shapes.forEach((s,i)=>{s.rotation.x=t*(.3+i*.1);s.rotation.y=t*(.2+i*.15);s.position.y=Math.sin(t+i*2.1)*.8;});renderer.render(scene,camera);})();
+}catch(e){console.warn('Login canvas init failed:',e);}})();
+
+/* ══════════════════════════════════════════
+   THREE.JS – HERO CANVAS
+══════════════════════════════════════════ */
+(function(){try{
+  const canvas=document.getElementById('hero-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,100);
+  camera.position.z=5;
+  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+  resize();window.addEventListener('resize',resize);
+  const count=2000,geo=new THREE.BufferGeometry();
+  const pos=new Float32Array(count*3),col=new Float32Array(count*3);
+  for(let i=0;i<count*3;i+=3){pos[i]=(Math.random()-.5)*22;pos[i+1]=(Math.random()-.5)*22;pos[i+2]=(Math.random()-.5)*16;const t=Math.random();col[i]=t<.5?0:.7;col[i+1]=t<.5?.96:0;col[i+2]=1;}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const particles=new THREE.Points(geo,new THREE.PointsMaterial({size:.04,vertexColors:true,transparent:true,opacity:.8}));scene.add(particles);
+  const shapes=[];[[new THREE.TorusKnotGeometry(.45,.13,80,16),0x00f5ff],[new THREE.OctahedronGeometry(.5),0xb700ff],[new THREE.IcosahedronGeometry(.42),0xff0080]].forEach(([g,c],i)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,wireframe:true,transparent:true,opacity:.32}));m.position.set((i-1)*3.8,(Math.random()-.5)*2,-2);scene.add(m);shapes.push(m);});
+  scene.add(new THREE.AmbientLight(0x111122,2));const dl=new THREE.DirectionalLight(0x00f5ff,3);dl.position.set(5,5,5);scene.add(dl);const pl2=new THREE.PointLight(0xb700ff,5,20);pl2.position.set(-5,-3,2);scene.add(pl2);
+  let mx=0,my=0;document.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;});
+  (function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;particles.rotation.y=t*.025;particles.rotation.x=t*.01;shapes.forEach((s,i)=>{s.rotation.x=t*(.3+i*.1);s.rotation.y=t*(.2+i*.15);s.position.y=Math.sin(t+i*2.1)*.8;});camera.position.x+=(mx*.7-camera.position.x)*.05;camera.position.y+=(-my*.7-camera.position.y)*.05;renderer.render(scene,camera);})();
+}catch(e){console.warn('Hero canvas init failed:',e);}})();
+
+/* ══════════════════════════════════════════
+   THREE.JS – ABOUT CANVAS
+══════════════════════════════════════════ */
+(function(){try{
+  const canvas=document.getElementById('about-canvas');
+  if(!canvas)return;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  const w=canvas.parentElement.offsetWidth||500,h=440;
+  renderer.setSize(w,h);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(60,w/h,.1,100);camera.position.z=4;
+  const orbMat=new THREE.MeshStandardMaterial({color:0x001133,metalness:.9,roughness:.1});
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),orbMat);scene.add(orb);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.65,.03,16,100),new THREE.MeshStandardMaterial({color:0x00f5ff,emissive:0x00f5ff,emissiveIntensity:.5}));ring.rotation.x=1.1;scene.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.95,.02,16,100),new THREE.MeshStandardMaterial({color:0xb700ff,emissive:0xb700ff,emissiveIntensity:.5}));ring2.rotation.x=.4;ring2.rotation.z=.8;scene.add(ring2);
+  const orbiters=[];[0x00f5ff,0xb700ff,0xff0080,0xffd700].forEach((c,i)=>{const sm=new THREE.Mesh(new THREE.SphereGeometry(.13,16,16),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.8}));scene.add(sm);orbiters.push({mesh:sm,r:1.65+i*.2,spd:.5+i*.3,off:i*1.57});});
+  scene.add(new THREE.AmbientLight(0x112233,1));const al=new THREE.PointLight(0x00f5ff,8,12);al.position.set(3,3,3);scene.add(al);const bl=new THREE.PointLight(0xb700ff,8,12);bl.position.set(-3,-3,3);scene.add(bl);
+  (function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;orb.rotation.y=t*.2;ring.rotation.z=t*.4;ring2.rotation.y=t*.3;orbiters.forEach(o=>{o.mesh.position.x=Math.cos(t*o.spd+o.off)*o.r;o.mesh.position.z=Math.sin(t*o.spd+o.off)*o.r*.5;o.mesh.position.y=Math.sin(t*o.spd*1.3+o.off)*.6;});renderer.render(scene,camera);})();
+}catch(e){console.warn('About canvas init failed:',e);}})();
+
+/* ══════════════════════════════════════════
+   THREE.JS – CONTACT CANVAS
+══════════════════════════════════════════ */
+(function(){try{
+  const canvas=document.getElementById('contact-canvas');
+  if(!canvas)return;
+  const p=canvas.parentElement;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setSize(p.offsetWidth||1200,p.offsetHeight||600);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(75,(p.offsetWidth||1200)/(p.offsetHeight||600),.1,100);camera.position.z=8;
+  const geo=new THREE.BufferGeometry();const pos=new Float32Array(800*3);
+  for(let i=0;i<800*3;i++)pos[i]=(Math.random()-.5)*32;
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.05,color:0xb700ff,transparent:true,opacity:.5})));
+  (function animate(){requestAnimationFrame(animate);scene.rotation.y+=.0008;renderer.render(scene,camera);})();
+}catch(e){console.warn('Contact canvas init failed:',e);}})();
+
+/* ══════════════════════════════════════════
+   GSAP ANIMATIONS
+══════════════════════════════════════════ */
+try {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.fromTo('.hero-h1',  {opacity:0,y:60}, {opacity:1,y:0,duration:1.2,delay:.3, ease:'power3.out'});
+  gsap.fromTo('.hero-sub', {opacity:0,y:30}, {opacity:1,y:0,duration:1.2,delay:.55,ease:'power3.out'});
+  gsap.fromTo('.hero-btns',{opacity:0,y:20}, {opacity:1,y:0,duration:1.1,delay:.8, ease:'power3.out'});
+  gsap.fromTo('.hero-stats',{opacity:0,y:20},{opacity:1,y:0,duration:1,  delay:1.1,ease:'power3.out'});
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.fromTo(el,{opacity:0,y:48},{opacity:1,y:0,duration:.9,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 87%'}});
+  });
+  // Card tilt
+  document.querySelectorAll('.svc-card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5;
+      var y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(600px) rotateY('+x*13+'deg) rotateX('+(-y*13)+'deg) translateY(-8px)';
+    });
+    c.addEventListener('mouseleave',function(){c.style.transform='';});
+  });
+} catch(e){ console.warn('GSAP init failed:',e); }
+
+/* ══════════════════════════════════════════
+   STAT COUNTER
+══════════════════════════════════════════ */
+try {
+  document.querySelectorAll('.stat-num').forEach(function(el){
+    var target=+el.dataset.target;
+    var suffix=el.dataset.target==='42'?' LPA':'+';
+    var obj={val:0};
+    gsap.to(obj,{val:target,duration:2.5,delay:1.4,ease:'power2.out',
+      onUpdate:function(){el.textContent=Math.floor(obj.val)+suffix;}
+    });
+  });
+} catch(e){ console.warn('Stat counter failed:',e); }
+
+/* ══════════════════════════════════════════
+   AUTH
+══════════════════════════════════════════ */
+const USERS = {
+  'student@nitraichur.ac.in': {pass:'student123',role:'student',name:'Arjun Sharma'},
+  'admin@nitraichur.ac.in':   {pass:'admin@123',  role:'admin',  name:'Dr. Priya Nair'},
+  'placement@nitraichur.ac.in':{pass:'admin@123', role:'admin',  name:'Placement Officer'},
+  '21cs001':                   {pass:'student123',role:'student',name:'Ravi Kumar'},
+  '21cs002':                   {pass:'student123',role:'student',name:'Priya Reddy'},
+  '21cs003':                   {pass:'student123',role:'student',name:'Kiran Patil'},
+};
+
+var _handleLogin;
+function handleLogin(){
+  _handleLogin = handleLogin;
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('loginPass').value.trim();
+  if(!email||!pass){showToast('Missing Fields','Please enter email and password.','error');return;}
+  const user = USERS[email];
+  if(!user || user.pass!==pass){showToast('Login Failed','Invalid email or password. Contact admin for credentials.','error');return;}
+  if(selectedRole!==user.role){showToast('Role Mismatch',`This account is for ${user.role} access only.`,'error');return;}
+  STATE.currentRole=user.role;STATE.currentUser=user;
+  // Track login
+  var logEntry={name:user.name,role:user.role,email:email,time:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+  STATE.loginLog.unshift(logEntry);
+  if(user.role==='admin') STATE.adminLoginCount++; else STATE.studentLoginCount++;
+  updateAdminLoginStats();
+  // hide login, show app
+  const ls=document.getElementById('loginScreen');
+  gsap.to(ls,{opacity:0,duration:.6,onComplete:()=>{ls.style.display='none';}});
+  const app=document.getElementById('app');
+  app.classList.add('visible');
+  // set user badge
+  document.getElementById('userBadge').style.display='flex';
+  document.getElementById('userLabel').textContent=`${user.name} (${user.role})`;
+  document.getElementById('roleDot').style.background=user.role==='admin'?'var(--purple)':'var(--cyan)';
+  if(user.role==='admin'){
+    document.getElementById('adminBar').classList.remove('hide');
+    document.getElementById('adminPanelBtn').style.display='flex';
+    document.getElementById('adminSubmissions').style.display='block';
+    document.getElementById('studentSubArea').style.display='none';
+    document.getElementById('subHistoryWrap').style.display='none';
+    renderAdminLists();
+  } else {
+    document.getElementById('adminSubmissions').style.display='none';
+    document.getElementById('studentSubArea').style.display='block';
+    document.getElementById('subHistoryWrap').style.display='block';
+    renderSubHistory();
+  }
+  showToast(`Welcome, ${user.name}! 🎉`,`Logged in as ${user.role}.`,'success');
+  renderInternships(STATE.internships);
+  renderPlacements(STATE.placements);
+  loadQuestion(0);
+  renderPortfolio(STATE.portfolio);
+}
+
+function handleLogout(){
+  STATE.currentRole='student';STATE.currentUser=null;STATE.submissions=[];
+  const ls=document.getElementById('loginScreen');ls.style.display='flex';
+  gsap.fromTo(ls,{opacity:0},{opacity:1,duration:.5});
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('userBadge').style.display='none';
+  document.getElementById('adminBar').classList.add('hide');
+  document.getElementById('adminPanelBtn').style.display='none';
+  document.getElementById('loginEmail').value='';
+  document.getElementById('loginPass').value='';
+  if(document.getElementById('adminPanel').classList.contains('open'))toggleAdminPanel();
+}
+
+/* ══════════════════════════════════════════
+   INTERNSHIP RENDER
+══════════════════════════════════════════ */
+function renderInternships(data){
+  const grid=document.getElementById('internshipGrid');
+  if(!data.length){grid.innerHTML='<p style="color:var(--muted);text-align:center;grid-column:1/-1;padding:3rem;font-family:var(--font-m)">No internships match your filters.</p>';return;}
+  grid.innerHTML=data.map(i=>`
+    <div class="int-card" style="animation:fadeSlide .4s ease both">
+      <div class="int-img">
+        <img src="${i.img||'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'}" alt="${i.company}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'"/>
+        <div class="int-img-overlay"></div>
+        <div class="badge-row">
+          <span class="badge badge-${i.badge}">${i.badgeText}</span>
+          ${i.backlog?'<span class="badge badge-gold">Backlog OK</span>':''}
+        </div>
+        <div class="company-logo-badge">
+          <img src="${i.logo||''}" alt="${i.company}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-fallback" style="display:none">${i.company[0]}</span>
+        </div>
+      </div>
+      <div class="int-body">
+        <div class="int-company">${i.company}</div>
+        <div class="int-role">${i.role}</div>
+        <div class="meta-pills">
+          <span class="mpill">📅 ${i.duration}</span>
+          <span class="mpill highlight">CGPA ≥ ${i.cgpa}</span>
+          <span class="mpill">Sem ${i.sem.join(', ')}</span>
+        </div>
+        <div class="int-stipend">${i.stipend}</div>
+        <div class="int-deadline ${isUrgent(i.deadline)?'urgent':''}">🗓 Last: ${fmtDate(i.deadline)}</div>
+        <div class="int-actions">
+          <button class="btn btn-primary btn-sm" onclick="openIntDetail(${i.id})">View Details</button>
+          <a href="${i.link}" target="_blank" class="btn btn-ghost btn-sm" style="text-decoration:none">Apply ↗</a>
+          ${STATE.currentRole==='admin'?`<button class="btn btn-danger btn-sm" onclick="deleteInternship(${i.id})">🗑</button>`:''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterInternships(){
+  const search=document.getElementById('intSearch').value.toLowerCase();
+  const cgpa=+document.getElementById('cgpaFilter').value||0;
+  const sem=+document.getElementById('semFilter').value||0;
+  const dur=+document.getElementById('durationFilter').value||0;
+  renderInternships(STATE.internships.filter(i=>
+    (!search||(i.company.toLowerCase().includes(search)||i.role.toLowerCase().includes(search)))&&
+    (!cgpa||i.cgpa<=cgpa)&&
+    (!sem||i.sem.includes(sem))&&
+    (!dur||parseInt(i.duration)===dur)
+  ));
+}
+
+function openIntDetail(id){
+  const i=STATE.internships.find(x=>x.id===id);
+  document.getElementById('intModalContent').innerHTML=`
+    <div class="modal-company-banner">
+      <img src="${i.img}" alt="${i.company}" onerror="this.parentElement.style.background='linear-gradient(135deg,#0d1b2a,#1a0a2e)'"/>
+      <div class="ban-overlay">
+        <div class="modal-co-logo">
+          <img src="${i.logo}" alt="${i.company}" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=font-family:var(--font-h);font-size:1.3rem;font-weight:900>${i.company[0]}</span>'"/>
+        </div>
+        <div class="ban-info"><h3>${i.company}</h3><p>${i.role}</p></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+      <span class="badge badge-${i.badge}">${i.badgeText}</span>
+      ${i.backlog?'<span class="badge badge-gold">Backlog Eligible</span>':''}
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="detail-label">MINIMUM CGPA</div><div class="detail-value">${i.cgpa}</div></div>
+      <div class="detail-item"><div class="detail-label">DURATION</div><div class="detail-value">${i.duration}</div></div>
+      <div class="detail-item"><div class="detail-label">START DATE</div><div class="detail-value">${fmtDate(i.start)}</div></div>
+      <div class="detail-item"><div class="detail-label" style="color:var(--pink)">LAST DATE</div><div class="detail-value" style="color:var(--pink)">${fmtDate(i.deadline)}</div></div>
+      <div class="detail-item"><div class="detail-label">STIPEND</div><div class="detail-value" style="color:var(--gold)">${i.stipend}</div></div>
+      <div class="detail-item"><div class="detail-label">ELIGIBLE SEMS</div><div class="detail-value">${i.sem.join(', ')}</div></div>
+    </div>
+    <div class="modal-section-title">Description</div>
+    <p class="modal-desc">${i.desc}</p>
+    <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+      <a href="${i.link}" target="_blank" class="btn btn-primary">Apply Now ↗</a>
+      <button class="btn btn-ghost" onclick="showToast('Bookmarked! 🔖','${i.company} – ${i.role} saved.','info')">🔖 Bookmark</button>
+    </div>`;
+  openModal('internshipModal');
+}
+
+/* ══════════════════════════════════════════
+   PLACEMENT RENDER
+══════════════════════════════════════════ */
+function renderPlacements(data){
+  const list=document.getElementById('placementList');
+  if(!data.length){list.innerHTML='<p style="color:var(--muted);text-align:center;padding:3rem;font-family:var(--font-m)">No placement drives match your filters.</p>';return;}
+  list.innerHTML=data.map(p=>`
+    <div class="prow" onclick="openPlacDetail(${p.id})">
+      <div class="co-icon">
+        <img src="${p.logo}" alt="${p.company}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <span class="ci-fallback" style="display:none">${p.icon}</span>
+      </div>
+      <div class="pinfo">
+        <h4>${p.company} — ${p.role}</h4>
+        <p>🔄 ${p.process}</p>
+        <p style="margin-top:.3rem">📅 ${fmtDate(p.deadline)} &nbsp;•&nbsp; <span class="badge badge-${p.status==='open'?'green':'cyan'}" style="vertical-align:middle">${p.status.toUpperCase()}</span> &nbsp;•&nbsp; ${p.category}</p>
+      </div>
+      <div class="pkg-block"><div class="pkg-num">${p.pkgLabel}</div><div class="pkg-lbl">CTC</div></div>
+      <div class="p-actions">
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showToast('Registered! ✅','Registered for ${p.company} drive.','success')">Register</button>
+        ${STATE.currentRole==='admin'?`<button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deletePlacement(${p.id})">🗑</button>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function filterPlacements(){
+  const pkg=+document.getElementById('pkgFilter').value||0;
+  const role=document.getElementById('roleFilter').value||'';
+  renderPlacements(STATE.placements.filter(p=>(!pkg||p.pkg>=pkg)&&(!role||p.category===role||p.role.includes(role))));
+}
+
+function openPlacDetail(id){
+  const p=STATE.placements.find(x=>x.id===id);
+  document.getElementById('placModalContent').innerHTML=`
+    <div class="modal-title">${p.company} <span class="gradient-text">${p.role}</span></div>
+    <div class="modal-sub">Placement Drive Details</div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="detail-label">PACKAGE</div><div class="detail-value" style="color:var(--gold)">${p.pkgLabel}</div></div>
+      <div class="detail-item"><div class="detail-label">STATUS</div><div class="detail-value"><span class="badge badge-${p.status==='open'?'green':'cyan'}">${p.status.toUpperCase()}</span></div></div>
+      <div class="detail-item"><div class="detail-label">LAST DATE</div><div class="detail-value" style="color:var(--pink)">${fmtDate(p.deadline)}</div></div>
+      <div class="detail-item"><div class="detail-label">CATEGORY</div><div class="detail-value">${p.category}</div></div>
+    </div>
+    <div class="modal-section-title">Selection Process</div>
+    <p class="modal-desc">${p.process}</p>
+    <div class="modal-section-title">Job Description</div>
+    <p class="modal-desc">${p.desc}</p>
+    <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="closeModal('placementModal');showToast('Registered! ✅','Registered for ${p.company} drive.','success')">Register Now</button>
+      <button class="btn btn-ghost" onclick="showToast('Alert Set 🔔','You\\'ll be notified about ${p.company} updates.','info')">🔔 Set Alert</button>
+    </div>`;
+  openModal('placementModal');
+}
+
+/* ══════════════════════════════════════════
+   WALL OF WISDOM
+══════════════════════════════════════════ */
+function buildQNav(){
+  const nav=document.getElementById('qNav');
+  nav.innerHTML=STATE.questions.map((q,i)=>`<button class="q-nav-btn${i===currentQIdx?' active':''}" onclick="loadQuestion(${i})">Q${i+1}</button>`).join('');
+}
+
+function loadQuestion(idx){
+  currentQIdx=idx;
+  const q=STATE.questions[idx];
+  if(!q)return;
+  document.getElementById('qTitle').textContent=q.title;
+  document.getElementById('qBadges').innerHTML=`<span class="badge ${q.diffBadge}">${q.diff}</span><span class="badge ${q.topicBadge}">${q.topic}</span>`;
+  document.getElementById('qBody').innerHTML=`<p>${q.body}</p>${q.code?`<div class="code-block">${q.code}</div>`:''}<div class="io-section"><div class="io-box"><div class="io-label">INPUT</div><div class="io-val">${q.input}</div></div><div class="io-box"><div class="io-label">OUTPUT</div><div class="io-val">${q.output}</div></div></div>`;
+  buildQNav();
+}
+
+// countdown
+function updateCountdown(){
+  const now=new Date();const next=new Date(now);next.setDate(next.getDate()+2-next.getDay()%2);next.setHours(9,0,0,0);if(next<now){next.setDate(next.getDate()+2);}
+  const diff=next-now;const h=String(Math.floor(diff/3600000)).padStart(2,'0');const m=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');const s=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+  const el=document.getElementById('countdown');if(el)el.textContent=`${h}:${m}:${s}`;
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// file upload
+function handleFileSelect(input){
+  selectedFile=input.files[0];
+  if(selectedFile){document.getElementById('fileName').textContent=selectedFile.name;document.getElementById('filePreview').classList.add('visible');}
+}
+function removeFile(){
+  selectedFile=null;
+  document.getElementById('fileInput').value='';
+  document.getElementById('filePreview').classList.remove('visible');
+}
+// drag drop
+const uz=document.getElementById('uploadZone');
+if(uz){
+  uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('drag-over');});
+  uz.addEventListener('dragleave',()=>uz.classList.remove('drag-over'));
+  uz.addEventListener('drop',e=>{e.preventDefault();uz.classList.remove('drag-over');if(e.dataTransfer.files.length){selectedFile=e.dataTransfer.files[0];document.getElementById('fileName').textContent=selectedFile.name;document.getElementById('filePreview').classList.add('visible');}});
+}
+function submitAnswer(){
+  if(!selectedFile){showToast('No File!','Please select a file to submit.','error');return;}
+  const entry={id:Date.now(),name:selectedFile.name,size:(selectedFile.size/1024).toFixed(1)+' KB',qTitle:STATE.questions[currentQIdx].title,student:STATE.currentUser?STATE.currentUser.name:'Unknown',date:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+  STATE.submissions.unshift(entry);
+  renderSubHistory();
+  renderAdminSubmissions();
+  removeFile();
+  showToast('Submitted! ✅',`"${entry.name}" submitted successfully.`,'success');
+}
+function renderSubHistory(){
+  const el=document.getElementById('subHistory');
+  if(!el)return;
+  if(!STATE.submissions.length){el.innerHTML='<p style="color:var(--muted);font-size:.78rem;font-family:var(--font-m)">No submissions yet.</p>';return;}
+  el.innerHTML=STATE.submissions.slice(0,5).map(s=>`<div class="sub-item"><span class="fname">📄 ${s.name}</span><span class="fdate">${s.date}</span></div>`).join('');
+}
+function renderAdminSubmissions(){
+  const el=document.getElementById('adminSubList');
+  if(!el)return;
+  if(!STATE.submissions.length){el.innerHTML='<p style="color:var(--muted);font-size:.83rem;font-family:var(--font-m)">No submissions yet.</p>';return;}
+  el.innerHTML=STATE.submissions.map(s=>`
+    <div class="admin-item">
+      <div class="admin-item-info"><strong>${s.name}</strong><span>${s.student} • ${s.qTitle} • ${s.date} • ${s.size}</span></div>
+      <div class="admin-item-actions"><button class="btn btn-success btn-sm" onclick="showToast('Downloaded','${s.name} download simulated.','success')">⬇ DL</button></div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   PORTFOLIO RENDER
+══════════════════════════════════════════ */
+function renderPortfolio(data){
+  const grid=document.getElementById('portfolioGrid');
+  grid.innerHTML=data.map((p,i)=>`
+    <div class="port-card" onclick="openPortDetail(${STATE.portfolio.indexOf(p)})" data-cat="${p.cat}">
+      <div class="port-bg" style="background:${p.bg}">${p.emoji}</div>
+      <div class="port-overlay">
+        <h4>${p.title}</h4>
+        <p>${p.sub}</p>
+        <div class="port-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+function filterPortfolio(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  renderPortfolio(cat==='all'?STATE.portfolio:STATE.portfolio.filter(p=>p.cat===cat));
+}
+function openPortDetail(idx){
+  const p=STATE.portfolio[idx];
+  document.getElementById('portModalContent').innerHTML=`
+    <div style="font-size:3.5rem;margin-bottom:.85rem;text-align:center">${p.emoji}</div>
+    <div class="modal-title" style="text-align:center">${p.title}</div>
+    <div class="modal-sub" style="text-align:center">${p.sub}</div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:1rem 0">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+    <div class="modal-section-title">Project Details</div>
+    <p class="modal-desc">${p.desc}</p>
+    <div style="margin-top:1.5rem;text-align:center"><button class="btn btn-primary">View Project ↗</button></div>`;
+  openModal('portfolioModal');
+}
+
+/* ══════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════ */
+function switchAdminTab(name,btn){
+  document.querySelectorAll('.admin-tab').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');
+  document.querySelectorAll('.admin-section').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('admin-'+name).classList.add('active');
+  if(name==='submissions')renderAdminSubmissions();
+  if(name==='loginstats')renderAdminLoginLog();
+}
+
+function updateAdminLoginStats(){
+  // Update admin bar counters
+  var ab_s=document.getElementById('abStudentCount');
+  var ab_a=document.getElementById('abAdminCount');
+  var ab_t=document.getElementById('abTotalCount');
+  if(ab_s) ab_s.textContent=STATE.studentLoginCount;
+  if(ab_a) ab_a.textContent=STATE.adminLoginCount;
+  if(ab_t) ab_t.textContent=STATE.studentLoginCount+STATE.adminLoginCount;
+  // Update stats panel cards if visible
+  var sc_s=document.getElementById('sc-students');
+  var sc_a=document.getElementById('sc-admins');
+  var sc_t=document.getElementById('sc-total');
+  var sc_sub=document.getElementById('sc-submissions');
+  if(sc_s) sc_s.textContent=STATE.studentLoginCount;
+  if(sc_a) sc_a.textContent=STATE.adminLoginCount;
+  if(sc_t) sc_t.textContent=STATE.studentLoginCount+STATE.adminLoginCount;
+  if(sc_sub) sc_sub.textContent=STATE.submissions.length;
+}
+
+function renderAdminLoginLog(){
+  updateAdminLoginStats();
+  var el=document.getElementById('adminLoginLog');
+  if(!el)return;
+  if(!STATE.loginLog.length){el.innerHTML='<p style="color:var(--muted);font-size:.83rem;font-family:var(--font-m)">No logins recorded yet.</p>';return;}
+  el.innerHTML=STATE.loginLog.map(function(l){
+    return '<div class="login-log-item">'
+      +'<div><div class="ll-name">'+l.name+'</div><div style="font-size:.7rem;color:var(--muted)">'+l.email+'</div></div>'
+      +'<span class="ll-role">'+l.role.toUpperCase()+'</span>'
+      +'<span class="ll-time">'+l.time+'</span>'
+      +'</div>';
+  }).join('');
+}
+function renderAdminLists(){
+  renderAdminIntList();renderAdminPlacList();renderAdminQList();renderAdminSubmissions();updateAdminLoginStats();
+}
+function renderAdminIntList(){
+  const el=document.getElementById('adminIntList');
+  if(!el)return;
+  el.innerHTML=STATE.internships.map(i=>`
+    <div class="admin-item">
+      <div class="admin-item-info"><strong>${i.company} — ${i.role}</strong><span>CGPA ≥ ${i.cgpa} • ${i.duration} • ${i.stipend}</span></div>
+      <div class="admin-item-actions"><button class="btn btn-danger btn-sm" onclick="deleteInternship(${i.id})">🗑</button></div>
+    </div>`).join('') || '<p style="color:var(--muted);font-size:.8rem">No internships added.</p>';
+}
+function renderAdminPlacList(){
+  const el=document.getElementById('adminPlacList');
+  if(!el)return;
+  el.innerHTML=STATE.placements.map(p=>`
+    <div class="admin-item">
+      <div class="admin-item-info"><strong>${p.company} — ${p.role}</strong><span>${p.pkgLabel} • ${p.category} • ${fmtDate(p.deadline)}</span></div>
+      <div class="admin-item-actions"><button class="btn btn-danger btn-sm" onclick="deletePlacement(${p.id})">🗑</button></div>
+    </div>`).join('') || '<p style="color:var(--muted);font-size:.8rem">No placements added.</p>';
+}
+function renderAdminQList(){
+  const el=document.getElementById('adminQList');
+  if(!el)return;
+  el.innerHTML=STATE.questions.map(q=>`
+    <div class="admin-item">
+      <div class="admin-item-info"><strong>${q.title}</strong><span>${q.diff} • ${q.topic}</span></div>
+      <div class="admin-item-actions"><button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})">🗑</button></div>
+    </div>`).join('') || '<p style="color:var(--muted);font-size:.8rem">No questions.</p>';
+}
+
+// Admin add internship
+function adminAddInternship(){
+  const company=document.getElementById('ai-company').value.trim();
+  const role=document.getElementById('ai-role').value.trim();
+  if(!company||!role){showToast('Missing Fields','Company and Role are required.','error');return;}
+  const newId=Date.now();
+  const imgs=['https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80','https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80','https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=600&q=80'];
+  STATE.internships.unshift({
+    id:newId,company,role,
+    cgpa:+document.getElementById('ai-cgpa').value||6.0,
+    sem:(document.getElementById('ai-sems').value||'5,7').split(',').map(s=>+s.trim()).filter(Boolean),
+    duration:document.getElementById('ai-duration').value||'2 Months',
+    start:document.getElementById('ai-start').value||new Date().toISOString().slice(0,10),
+    deadline:document.getElementById('ai-deadline').value||new Date(Date.now()+30*86400000).toISOString().slice(0,10),
+    link:document.getElementById('ai-link').value||'#',
+    backlog:document.getElementById('ai-backlog').value==='true',
+    stipend:document.getElementById('ai-stipend').value||'₹50,000/mo',
+    badge:'green',badgeText:'NEW',
+    desc:document.getElementById('ai-desc').value||'No description provided.',
+    img:document.getElementById('ai-img').value||imgs[Math.floor(Math.random()*imgs.length)],
+    logo:`https://logo.clearbit.com/${company.toLowerCase().replace(/\s+/g,'')}.com`
+  });
+  // clear form
+  ['ai-company','ai-role','ai-cgpa','ai-duration','ai-sems','ai-start','ai-deadline','ai-link','ai-stipend','ai-desc','ai-img'].forEach(id=>{document.getElementById(id).value='';});
+  renderInternships(STATE.internships);
+  renderAdminIntList();
+  showToast('Added! ✅',`${company} – ${role} added to internships.`,'success');
+}
+
+function deleteInternship(id){
+  STATE.internships=STATE.internships.filter(i=>i.id!==id);
+  filterInternships();renderAdminIntList();
+  showToast('Deleted','Internship removed.','info');
+}
+
+// Admin add placement
+function adminAddPlacement(){
+  const company=document.getElementById('ap-company').value.trim();
+  const role=document.getElementById('ap-role').value.trim();
+  if(!company||!role){showToast('Missing Fields','Company and Role are required.','error');return;}
+  const pkg=+document.getElementById('ap-pkg').value||8;
+  STATE.placements.unshift({
+    id:Date.now(),company,icon:'🏢',role,
+    pkg,pkgLabel:`${pkg} LPA`,
+    process:document.getElementById('ap-process').value||'TBD',
+    deadline:document.getElementById('ap-deadline').value||new Date(Date.now()+30*86400000).toISOString().slice(0,10),
+    status:'open',
+    category:document.getElementById('ap-cat').value||'SDE',
+    desc:document.getElementById('ap-desc').value||'No description.',
+    logo:`https://logo.clearbit.com/${company.toLowerCase().replace(/\s+/g,'')}.com`
+  });
+  ['ap-company','ap-role','ap-pkg','ap-process','ap-deadline','ap-desc'].forEach(id=>{document.getElementById(id).value='';});
+  renderPlacements(STATE.placements);renderAdminPlacList();
+  showToast('Added! ✅',`${company} drive added.`,'success');
+}
+
+function deletePlacement(id){
+  STATE.placements=STATE.placements.filter(p=>p.id!==id);
+  filterPlacements();renderAdminPlacList();
+  showToast('Deleted','Placement drive removed.','info');
+}
+
+// Admin add question
+function adminAddQuestion(){
+  const title=document.getElementById('aw-title').value.trim();
+  const body=document.getElementById('aw-body').value.trim();
+  if(!title||!body){showToast('Missing Fields','Title and description required.','error');return;}
+  const diff=document.getElementById('aw-diff').value;
+  const diffBadge=diff==='Easy'?'badge-green':diff==='Medium'?'badge-gold':'badge-pink';
+  STATE.questions.push({
+    id:Date.now(),title,diff,diffBadge,
+    topic:document.getElementById('aw-topic').value||'General',
+    topicBadge:'badge-cyan',body,
+    code:document.getElementById('aw-code').value||'',
+    input:document.getElementById('aw-input').value||'N/A',
+    output:document.getElementById('aw-output').value||'N/A'
+  });
+  ['aw-title','aw-body','aw-topic','aw-input','aw-output','aw-code'].forEach(id=>{document.getElementById(id).value='';});
+  buildQNav();renderAdminQList();
+  showToast('Added! ✅','New question added to Wall of Wisdom.','success');
+}
+
+function deleteQuestion(id){
+  STATE.questions=STATE.questions.filter(q=>q.id!==id);
+  if(currentQIdx>=STATE.questions.length)currentQIdx=Math.max(0,STATE.questions.length-1);
+  if(STATE.questions.length)loadQuestion(currentQIdx);
+  else document.getElementById('questionCard').innerHTML='<p style="color:var(--muted);padding:2rem;font-family:var(--font-m)">No questions available.</p>';
+  buildQNav();renderAdminQList();
+  showToast('Deleted','Question removed.','info');
+}
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+function handleContact(){
+  const first=document.getElementById('cFirst').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const msg=document.getElementById('cMsg').value.trim();
+  if(!first||!email||!msg){showToast('Incomplete Form','Please fill all required fields.','error');return;}
+  ['cFirst','cLast','cEmail','cSubject','cMsg'].forEach(id=>{document.getElementById(id).value='';});
+  showToast('Message Sent! ✉','We\'ll get back to you within 24 hours.','success');
+}
+
+/* ══════════════════════════════════════════
+   MODAL SYSTEM
+══════════════════════════════════════════ */
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeModal(o.id);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.open').forEach(function(m){closeModal(m.id);});if(document.getElementById('adminPanel').classList.contains('open'))toggleAdminPanel();}});
+
+/* ══════════════════════════════════════════
+   NAVBAR SCROLL
+══════════════════════════════════════════ */
+window.addEventListener('scroll',function(){document.getElementById('navbar').style.background=scrollY>50?'rgba(3,4,15,.97)':'rgba(3,4,15,.8)';});
+/* ══════════════════════════════════════════
+   BOOT — runs once DOM is ready
+══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+  /* Hamburger menu */
+  var ham = document.querySelector('.hamburger');
+  var navLinks = document.querySelector('.nav-links');
+  if (ham && navLinks) {
+    ham.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+      var spans = ham.querySelectorAll('span');
+      if (navLinks.classList.contains('open')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+      } else {
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      }
+    });
+    navLinks.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        navLinks.classList.remove('open');
+        var spans = ham.querySelectorAll('span');
+        spans[0].style.transform = ''; spans[1].style.opacity = ''; spans[2].style.transform = '';
+      });
+    });
+  }
+
+  /* Enter key support on login */
+  var lp = document.getElementById('loginPass');
+  var le = document.getElementById('loginEmail');
+  if(lp) lp.addEventListener('keydown', function(e){ if(e.key==='Enter') handleLogin(); });
+  if(le) le.addEventListener('keydown', function(e){ if(e.key==='Enter') handleLogin(); });
+
+  /* Scroll-based active nav */
+  var sections = document.querySelectorAll('section[id]');
+  var navAs = document.querySelectorAll('.nav-links a');
+  if(sections.length && 'IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navAs.forEach(function(a){
+            a.classList.toggle('nav-active', a.getAttribute('href')==='#'+entry.target.id);
+          });
+        }
+      });
+    },{threshold:0.4});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+});
+</script>
+</body>
+</html>
